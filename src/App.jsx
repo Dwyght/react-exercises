@@ -4,18 +4,15 @@ import Header from './components/Header.jsx';
 import { CORE_CONCEPTS } from "./data"; 
 import CoreConcept from './components/CoreConcepts.jsx';
 import TabButton from './components/TabButton.jsx';
+import { EXAMPLES } from './data';
 
 function App() {
-      const [selectedTopic, setSelectedTopic] = useState('Please click a button');
+      const [selectedTopic, setSelectedTopic] = useState('components');
 
       function handleClick(selectedButton) {
         // selectedButton => 'components', 'jsx', 'props', 'state';
-        console.log(selectedTopic);
+        console.log(selectedButton);
         setSelectedTopic(selectedButton);
-
-        if (selectedButton === 'components'){
-          setSelectedTopic('burat');
-        }
     }
 
       
@@ -40,7 +37,13 @@ function App() {
             <TabButton onClick={() => handleClick('props')}>Props</TabButton>
             <TabButton onClick={() => handleClick('state')}>State</TabButton>
           </menu>
-          {selectedTopic}
+          <div id='tab-content'>
+            <h3>{EXAMPLES[selectedTopic].title}</h3>
+            <p>{EXAMPLES[selectedTopic].description}</p>
+            <pre>
+              <code>{EXAMPLES[selectedTopic].code}</code>
+            </pre>
+          </div>
         </section>
       </main>
     </div>
