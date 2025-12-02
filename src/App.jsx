@@ -1,20 +1,24 @@
+import {useState} from 'react';
+
 import Header from './components/Header.jsx';
 import { CORE_CONCEPTS } from "./data"; 
 import CoreConcept from './components/CoreConcepts.jsx';
 import TabButton from './components/TabButton.jsx';
 
 function App() {
-      let tabContent = 'Please click a button';
+      const [selectedTopic, setSelectedTopic] = useState('Please click a button');
+
       function handleClick(selectedButton) {
         // selectedButton => 'components', 'jsx', 'props', 'state';
-        console.log(selectedButton);
-        // tabContent = selectedButton;
-        // if (selectedButton === 'components'){
+        console.log(selectedTopic);
+        setSelectedTopic(selectedButton);
 
-        // }
+        if (selectedButton === 'components'){
+          setSelectedTopic('burat');
+        }
     }
 
-    
+      
   return (
     <div>
       <Header />
@@ -36,7 +40,7 @@ function App() {
             <TabButton onClick={() => handleClick('props')}>Props</TabButton>
             <TabButton onClick={() => handleClick('state')}>State</TabButton>
           </menu>
-          {tabContent}
+          {selectedTopic}
         </section>
       </main>
     </div>
